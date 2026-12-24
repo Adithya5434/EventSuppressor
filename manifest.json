@@ -13,6 +13,26 @@
     "default_icon": "icons/icon128.png",
     "default_popup": "popup.html"
   },
+  "commands": {
+    "toggle-all": {
+      "suggested_key": {
+        "default": "Alt+Shift+1"
+      },
+      "description": "Toggle all suppressions on/off"
+    },
+    "toggle-visibility-focus": {
+      "suggested_key": {
+        "default": "Alt+Shift+2"
+      },
+      "description": "Toggle visibility, blur, and focus suppressions"
+    },
+    "toggle-clipboard-keydown-menu": {
+      "suggested_key": {
+        "default": "Alt+Shift+3"
+      },
+      "description": "Toggle copy, paste, cut, keydown, and context menu suppressions"
+    }
+  },
   "content_scripts": [
     {
       "matches": ["<all_urls>"],

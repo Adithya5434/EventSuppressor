@@ -99,3 +99,16 @@ boxes.forEach((box) => {
     );
   });
 });
+
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (currentTabId == null || !currentHostname) return;
+  if ((area === 'local' && changes.sites) || (area === 'session' && changes.tabOverrides)) {
+    chrome.runtime.sendMessage(
+      { type: 'getPopupState', tabId: currentTabId, hostname: currentHostname },
+      (res) => {
+        if (chrome.runtime.lastError || !res) return;
+        applyState(res);
+      }
+    );
+  }
+});

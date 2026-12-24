@@ -25,6 +25,16 @@ A page-world script spoofs visibility/focus state and intercepts the relevant ev
 | `contextmenu`  | `contextmenu`                                                                               |
 | `fullscreen`   | `fullscreenchange`, `webkitfullscreenchange`, `mozfullscreenchange`, `MSFullscreenChange`   |
 
+## Keyboard shortcuts
+
+| Shortcut      | Action                                                            |
+|---------------|-------------------------------------------------------------------|
+| `Alt+Shift+1` | Toggle all suppressions on/off                                    |
+| `Alt+Shift+2` | Toggle `visibility`, `blur`, and `focus` suppressions             |
+| `Alt+Shift+3` | Toggle `copy`, `paste`, `cut`, `keydown`, and `contextmenu` suppressions |
+
+Shortcuts respect the active tab's scope (**This site** or **This tab only**). You can customize bindings at `chrome://extensions/shortcuts`.
+
 ## Installation
 
 1. Clone/download this repo.
@@ -35,7 +45,7 @@ A page-world script spoofs visibility/focus state and intercepts the relevant ev
 ## TODO
 
 - [x] Per-tab/per-site toggle instead of one global state across `<all_urls>`.
-- [ ] Keyboard shortcut to quickly toggle suppressions.
+- [x] Keyboard shortcut to quickly toggle suppressions.
 
 ## Disclaimer
 

@@ -128,3 +128,49 @@ chrome.tabs.onRemoved.addListener(async (tabId) => {
     await setTabOverrides(overrides);
   }
 });
+
+const COMMAND_GROUPS = {
+  'toggle-all': TOGGLE_KEYS,
+  'toggle-visibility-focus': ['visibility', 'blur', 'focus'],
+  'toggle-clipboard-keydown-menu': ['copy', 'paste', 'cut', 'keydown', 'contextmenu'],
+};
+
+const applyBatchToggle = async (tabId, hostname, keys) => {
+  const overrides = await getTabOverrides();
+  const hasOverride = !!overrides[tabId];
+
+  if (hasOverride) {
+    const current = defaultsMerged(overrides[tabId]);
+    const nextVal = !keys.some((k) => current[k]);
+    keys.forEach((k) => { current[k] = nextVal; });
+    overrides[tabId] = current;
+    await setTabOverrides(overrides);
+    sendToTab(tabId, current);
+  } else if (hostname) {
+    const sites = await getSites();
+    const current = defaultsMerged(sites[hostname]);
+    const nextVal = !keys.some((k) => current[k]);
+    keys.forEach((k) => { current[k] = nextVal; });
+    sites[hostname] = current;
+    await chrome.storage.local.set({ sites });
+
+    const tabs = await chrome.tabs.query({});
+    tabs.forEach((t) => {
+      if (getHostname(t.url) === hostname && !overrides[t.id]) {
+        sendToTab(t.id, current);
+      }
+    });
+  }
+};
+
+chrome.commands.onCommand.addListener(async (command) => {
+  const keys = COMMAND_GROUPS[command];
+  if (!keys) return;
+
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (!tab) return;
+  const hostname = getHostname(tab.url);
+  if (!hostname) return;
+
+  await applyBatchToggle(tab.id, hostname, keys);
+});
