@@ -3,7 +3,7 @@ const boxes = document.querySelectorAll('input[data-type]');
 
 chrome.storage.local.get(TOGGLE_KEYS, (r) => {
   boxes.forEach((box) => {
-    box.checked = r[box.dataset.type] !== false;
+    box.checked = r[box.dataset.type] === true;
   });
 });
 

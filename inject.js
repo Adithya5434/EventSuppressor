@@ -26,7 +26,7 @@
   };
   const TOGGLE_KEYS = [...new Set(Object.values(GROUPS))];
 
-  let enabled = Object.fromEntries(TOGGLE_KEYS.map((k) => [k, true])); // default all on
+  let enabled = Object.fromEntries(TOGGLE_KEYS.map((k) => [k, false])); // default all off
   const isOn = (type) => !!enabled[GROUPS[type]];
   const groupOn = (groupKey) => !!enabled[groupKey];
 

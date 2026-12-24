@@ -3,7 +3,7 @@ const relay = (enabled) => window.postMessage({ __suppressor: true, enabled }, '
 
 const defaultsMerged = (stored) => {
   const map = {};
-  TOGGLE_KEYS.forEach((k) => { map[k] = stored[k] !== false; }); // default true
+  TOGGLE_KEYS.forEach((k) => { map[k] = stored[k] === true; }); // default false
   return map;
 };
 
