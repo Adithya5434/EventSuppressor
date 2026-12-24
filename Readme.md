@@ -9,7 +9,7 @@ A Chrome MV3 extension that suppresses page-level detection of tab switching, fo
 
 ## How it works
 
-A page-world script spoofs visibility/focus state and intercepts the relevant events before site code can see them, a background/content script keeps toggle state synced with `chrome.storage.local`, and the popup lets you flip each event category on or off per tab.
+A page-world script spoofs visibility/focus state and intercepts the relevant events before site code can see them. A background service worker (`background.js`) and content script (`bridge.js`) manage **per-site** settings in `chrome.storage.local` (keyed by hostname) along with optional **This tab only** temporary overrides in `chrome.storage.session` that are cleared when the tab closes. The popup lets you switch scope and flip each event category on or off.
 
 ## Toggle groups
 
@@ -25,8 +25,6 @@ A page-world script spoofs visibility/focus state and intercepts the relevant ev
 | `contextmenu`  | `contextmenu`                                                                               |
 | `fullscreen`   | `fullscreenchange`, `webkitfullscreenchange`, `mozfullscreenchange`, `MSFullscreenChange`   |
 
-All toggles default to **on** (suppression active) unless explicitly set to `false` in storage.
-
 ## Installation
 
 1. Clone/download this repo.
@@ -36,7 +34,7 @@ All toggles default to **on** (suppression active) unless explicitly set to `fal
 
 ## TODO
 
-- [ ] Per-tab/per-site toggle instead of one global state across `<all_urls>`.
+- [x] Per-tab/per-site toggle instead of one global state across `<all_urls>`.
 - [ ] Keyboard shortcut to quickly toggle suppressions.
 
 ## Disclaimer

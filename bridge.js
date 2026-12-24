@@ -1,17 +1,12 @@
-const TOGGLE_KEYS = ['visibility', 'blur', 'focus', 'contextmenu', 'copy', 'paste', 'cut', 'keydown', 'fullscreen'];
 const relay = (enabled) => window.postMessage({ __suppressor: true, enabled }, '*');
 
-const defaultsMerged = (stored) => {
-  const map = {};
-  TOGGLE_KEYS.forEach((k) => { map[k] = stored[k] === true; }); // default false
-  return map;
-};
+chrome.runtime.sendMessage({ type: 'getState' }, (res) => {
+  if (chrome.runtime.lastError || !res || !res.enabled) return;
+  relay(res.enabled);
+});
 
-chrome.storage.local.get(TOGGLE_KEYS, (r) => relay(defaultsMerged(r)));
-
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area !== 'local') return;
-  if (Object.keys(changes).some((k) => TOGGLE_KEYS.includes(k))) {
-    chrome.storage.local.get(TOGGLE_KEYS, (r) => relay(defaultsMerged(r)));
+chrome.runtime.onMessage.addListener((msg) => {
+  if (msg && msg.type === 'stateUpdate' && msg.enabled) {
+    relay(msg.enabled);
   }
 });

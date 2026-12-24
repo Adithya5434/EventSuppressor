@@ -3,6 +3,9 @@
   "name": "Event Suppressor",
   "version": "1.0",
   "permissions": ["storage", "tabs"],
+  "background": {
+    "service_worker": "background.js"
+  },
   "icons": {
     "128": "icons/icon128.png"
   },
